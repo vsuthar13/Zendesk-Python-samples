@@ -1,0 +1,24 @@
+#Using Authorization code
+
+import json
+import requests
+data={
+        'grant_type': "authorization_code",
+        'code': "XX", #response code that you will get when you hit URL- https://{subdomain}-zendesk.com/oauth/authorizations/new?response_type=code&redirect_uri=http://localhost:8080/callback&client_id={unique-id}&scope=read%20write
+        'client_id': "XX",
+        'client_secret': 'XX',
+        'redirect_uri': "http://localhost:8080/callback",
+        'scope': "tickets:read users:read",
+        'expires_in': 86400,
+        'refresh_token_expires_in': 604800,
+}
+url="https://{subdomain}.zendesk.com/oauth/tokens"
+headers = {
+    'content-type': 'application/json',
+}
+payload = json.dumps(data)
+
+response = requests.request("POST", url, headers=headers, data=payload)
+result=response.json()
+access_token = result['access_token']
+refresh_token = result['refresh_token']
