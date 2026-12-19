@@ -5,8 +5,8 @@ import requests
 data={
         'grant_type': "authorization_code",
         'code': "XX", #response code that you will get when you hit URL- https://{subdomain}-zendesk.com/oauth/authorizations/new?response_type=code&redirect_uri=http://localhost:8080/callback&client_id={unique-id}&scope=read%20write
-        'client_id': "XX",
-        'client_secret': 'XX',
+        'client_id': "XX", #name of your oauth client in Zendesk
+        'client_secret': 'XX', #Secret value from your oauth client in Zendesk
         'redirect_uri': "http://localhost:8080/callback",
         'scope': "tickets:read users:read",
         'expires_in': 86400,
