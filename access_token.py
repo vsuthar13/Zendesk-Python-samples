@@ -8,7 +8,7 @@ data={
         'client_id': "XX", #name of your oauth client in Zendesk
         'client_secret': 'XX', #Secret value from your oauth client in Zendesk
         'redirect_uri': "http://localhost:8080/callback",
-        'scope': "tickets:read users:read",
+        'scope': "tickets:read users:read", #will vary based on your API call
         'expires_in': 86400,
         'refresh_token_expires_in': 604800,
 }
@@ -22,3 +22,19 @@ response = requests.request("POST", url, headers=headers, data=payload)
 result=response.json()
 access_token = result['access_token']
 refresh_token = result['refresh_token']
+
+#Using client credentials - No need of refresh token
+data={
+    'grant_type': 'client_credentials',
+    'client_id': "XX", #name of your oauth client in Zendesk
+    'client_secret': 'XX', #Secret value from your oauth client in Zendesk
+    'scope': 'tickets:write, write, read', #will vary based on your API call
+}
+url="https://{subdomain}.zendesk.com/oauth/tokens"
+headers = {
+    'content-type': 'application/json',
+}
+payload = json.dumps(data)
+response = requests.post(url, headers=headers, data=payload)
+result=response.json()
+tkn=result['access_token']
